@@ -1,0 +1,11 @@
+{
+  "id": "minutechime",
+  "name": "Minutechime",
+  "version": "0.1.0",
+  "description": "Vibrating interval timer: set 1-120 minutes and the watch buzzes with a triple pulse every time the interval fires. Remembers the last setting.",
+  "type": "app",
+  "icon": "icon.png",
+  "storage": [
+    { "name": "minutechime.app.js", "url": "app.js" }
+  ]
+}
