@@ -9,11 +9,13 @@ the interval fires. The last chosen interval is remembered between starts.
 1. Open **Minutechime** from the launcher.
 2. Set the interval with **Minuten** (1–120).
 3. Tap **Start** — the watch vibrates every X minutes.
-4. **Stop** ends the timer, **< Exit** (or the button) returns to the launcher.
+4. While the timer runs, a full-screen view shows the **remaining time**
+   (M:SS, big) with the **current time** (HH:MM) below it. Tap the screen to
+   stop and return to the menu; the button stops the timer and returns to
+   the launcher.
 
-The bottom of the screen shows the current time (HH:MM) in the menu and a
-countdown (M:SS to the next buzz) while the timer runs. To save battery the
-display only redraws every 10 seconds.
+The countdown restarts after every signal. To save battery the display only
+redraws every 10 seconds.
 
 ## Installation
 

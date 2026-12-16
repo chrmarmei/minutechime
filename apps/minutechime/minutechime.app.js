@@ -33,9 +33,14 @@ function buzz() {
     .then(() => Bangle.buzz(200, 80));
 }
 
+function onFire() {
+  buzz();
+  startTime = Date.now(); // restart the countdown after each signal
+}
+
 function startTimer() {
   stopTimer();
-  timer = setInterval(buzz, settings.minutes * 60 * 1000);
+  timer = setInterval(onFire, settings.minutes * 60 * 1000);
 }
 
 function stopTimer() {
@@ -49,27 +54,42 @@ function pad2(n) {
   return ("0" + n).slice(-2);
 }
 
-function displayStr() {
-  if (displayMode === "running") {
-    // countdown to the next buzz, M:SS
-    const total = settings.minutes * 60;
-    const left = Math.max(0, total - Math.floor((Date.now() - startTime) / 1000));
-    return Math.floor(left / 60) + ":" + pad2(left % 60);
-  }
+function clockStr() {
   const d = new Date();
   return pad2(d.getHours()) + ":" + pad2(d.getMinutes());
 }
 
+function countdownStr() {
+  // remaining time to the next buzz, M:SS
+  const total = settings.minutes * 60;
+  const left = Math.max(0, total - Math.floor((Date.now() - startTime) / 1000));
+  return Math.floor(left / 60) + ":" + pad2(left % 60);
+}
+
 function drawDisplay() {
-  const t = displayStr();
-  if (t === lastDisplay) return;
-  lastDisplay = t;
+  const clock = clockStr();
+  const main = displayMode === "running" ? countdownStr() : null;
+  const key = (main || "") + "|" + clock;
+  if (key === lastDisplay) return;
+  lastDisplay = key;
   g.setBgColor(0, 0, 0);
-  g.clearRect(0, 148, 175, 175);
   g.setColor(1, 1, 1);
   g.setFontAlign(0, 0);
-  g.setFontVector(28);
-  g.drawString(t, 88, 162);
+  if (main) {
+    // full-screen running view: big countdown, clock below
+    g.clear();
+    g.setFontVector(16);
+    g.drawString("Minutechime", 88, 12);
+    g.setFontVector(60);
+    g.drawString(main, 88, 80);
+    g.setFontVector(24);
+    g.drawString(clock, 88, 150);
+  } else {
+    // menu view: clock at the bottom
+    g.clearRect(0, 148, 175, 175);
+    g.setFontVector(28);
+    g.drawString(clock, 88, 162);
+  }
 }
 
 // redraw at most every 10 s to save battery
@@ -90,12 +110,8 @@ function stopDisplay() {
 }
 
 function showRunning() {
-  E.showMenu({
-    "": { title: "Minutechime" },
-    "Every": settings.minutes + " min",
-    "Stop": function () { stopTimer(); showMenu(); },
-    "< Exit": function () { stopTimer(); stopDisplay(); load(); }
-  });
+  // full-screen view: big countdown with the current time below;
+  // tap = back to menu, button = exit to launcher
   startDisplay("running");
 }
 
@@ -115,6 +131,9 @@ function showMenu() {
 
 const btn = typeof BTN !== "undefined" ? BTN : BTN1;
 setWatch(function () { stopTimer(); stopDisplay(); load(); }, btn, { repeat: true, edge: "falling" });
+setWatch(function () {
+  if (displayMode === "running") { stopTimer(); showMenu(); }
+}, "touch", { repeat: false });
 
 Bangle.loadWidgets();
 showMenu();
