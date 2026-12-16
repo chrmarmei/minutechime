@@ -11,6 +11,9 @@ the interval fires. The last chosen interval is remembered between starts.
 3. Tap **Start** — the watch vibrates every X minutes.
 4. **Stop** ends the timer, **< Exit** (or the button) returns to the launcher.
 
+The current time (HH:MM) is always shown at the bottom of the screen, both
+in the menu and while the timer runs.
+
 ## Installation
 
 ### Variant A: App Loader (recommended)

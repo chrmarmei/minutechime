@@ -15,6 +15,8 @@ const SETTINGS_FILE = "minutechime.json";
 
 const settings = storage.readJSON(SETTINGS_FILE, true) || { minutes: 5 };
 let timer = null;
+let clockTimer = null;
+let lastClock = "";
 
 function saveSettings() {
   storage.write(SETTINGS_FILE, JSON.stringify(settings));
@@ -41,13 +43,45 @@ function stopTimer() {
   }
 }
 
+function timeStr() {
+  const d = new Date();
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+}
+
+function drawClock() {
+  const t = timeStr();
+  if (t === lastClock) return;
+  lastClock = t;
+  g.setBgColor(0, 0, 0);
+  g.clearRect(0, 148, 175, 175);
+  g.setColor(1, 1, 1);
+  g.setFontAlign(0, 0);
+  g.setFontVector(28);
+  g.drawString(t, 88, 162);
+}
+
+function startClock() {
+  stopClock();
+  lastClock = "";
+  drawClock();
+  clockTimer = setInterval(drawClock, 1000);
+}
+
+function stopClock() {
+  if (clockTimer) {
+    clearInterval(clockTimer);
+    clockTimer = null;
+  }
+}
+
 function showRunning() {
   E.showMenu({
     "": { title: "Minutechime" },
     "Every": settings.minutes + " min",
     "Stop": function () { stopTimer(); showMenu(); },
-    "< Exit": function () { stopTimer(); load(); }
+    "< Exit": function () { stopTimer(); stopClock(); load(); }
   });
+  startClock();
 }
 
 function showMenu() {
@@ -59,12 +93,13 @@ function showMenu() {
       onchange: function (v) { settings.minutes = v; saveSettings(); }
     },
     "Start": function () { startTimer(); showRunning(); },
-    "< Exit": function () { load(); }
+    "< Exit": function () { stopClock(); load(); }
   });
+  startClock();
 }
 
 const btn = typeof BTN !== "undefined" ? BTN : BTN1;
-setWatch(function () { stopTimer(); load(); }, btn, { repeat: true, edge: "falling" });
+setWatch(function () { stopTimer(); stopClock(); load(); }, btn, { repeat: true, edge: "falling" });
 
 Bangle.loadWidgets();
 showMenu();
