@@ -6,6 +6,7 @@
   "type": "app",
   "icon": "icon.png",
   "storage": [
-    { "name": "minutechime.app.js", "url": "app.js" }
+    { "name": "minutechime.app.js", "url": "minutechime.app.js" },
+    { "name": "minutechime.info", "url": "minutechime.info" }
   ]
 }

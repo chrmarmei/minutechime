@@ -25,17 +25,19 @@ it on GitHub and install from your fork. The App Loader then installs the app
 cleanly with icon and launcher entry.
 
 Alternatively install directly from the official flow: connect at
-banglejs.com/apps and upload `apps/minutechime/app.js` as a **Storage file**
-named `minutechime.app.js`.
+banglejs.com/apps and upload `apps/minutechime/minutechime.app.js` as a
+**Storage file** under the same name `minutechime.app.js`, plus
+`apps/minutechime/minutechime.info` as `minutechime.info`.
 
 ### Variant B: Espruino Web IDE (manual)
 
 1. Open the [Espruino Web IDE](https://ide.espruino.com), connect to the watch.
 2. Settings (gear icon) → **Communications** → set **"Save on Send"** to
    **"To Storage file"** — never "To Flash" (see warning below).
-3. Upload `apps/minutechime/app.js`; when asked for a filename, enter
-   `minutechime.app.js`.
-4. In the console, create the launcher entry:
+3. Upload `apps/minutechime/minutechime.app.js`; when asked for a filename,
+   enter `minutechime.app.js`.
+4. Create the launcher entry. Either upload `apps/minutechime/minutechime.info`
+   as a Storage file named `minutechime.info`, or type in the console:
 
    ```js
    require("Storage").write("minutechime.info", JSON.stringify({
@@ -51,6 +53,14 @@ named `minutechime.app.js`.
 
 Check with `require("Storage").list("minutechime")` — both
 `minutechime.app.js` and `minutechime.info` must exist.
+
+### Icon
+
+The icon is optional for the app to work, but recommended: it is shown in the
+App Loader list and in the launcher. Bangle.js expects a **PNG** (typically
+64×64) — `apps/minutechime/icon.png` is already included and referenced in
+`metadata.json` / `apps.json`. A plain `.img` file is not needed for app icons;
+`.img` is only used for images drawn in code (`g.drawImage`).
 
 ## Warning: never upload with "Save to Flash"
 
